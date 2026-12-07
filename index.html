@@ -45,6 +45,7 @@
     .indice { margin-top: .4rem; border: 1px solid var(--ligne); border-radius: .5rem; }
     .indice summary { padding: .4rem .65rem; color: var(--bleu); cursor: pointer; font-weight: 700; }
     .indice p { margin: 0 .65rem .55rem; }
+    .indice > .indice { margin: 0 .65rem .55rem; }
     .sommaire .sommaire-numero { border-radius: .33rem; }
     .contenu-chapitre article + article { margin-top: 2rem; }
     .corrections { margin-top: 2.5rem; }
@@ -85,7 +86,8 @@
             <li><a href="#exercice-2"><span class="sommaire-numero">2</span> Exercice 2</a></li>
             <li><a href="#exercice-3"><span class="sommaire-numero">3</span> Exercice 3</a></li>
             <li><a href="#exercice-4"><span class="sommaire-numero">4</span> Exercice 4</a></li>
-            <li><a href="#titre-corrections"><span class="sommaire-numero">5</span> Corrections</a></li>
+            <li><a href="#exercice-5"><span class="sommaire-numero">5</span> Exercice 5</a></li>
+            <li><a href="#titre-corrections"><span class="sommaire-numero">6</span> Corrections</a></li>
           </ol>
         </details>
       </nav>
@@ -236,6 +238,29 @@
           <p class="navigation-correction"><a href="#reponse-4">Voir la correction de l’exercice 4</a></p>
         </article>
 
+        <article aria-labelledby="exercice-5">
+          <h2 id="exercice-5">Exercice 5</h2>
+          <p>Soit \(f\) la fonction définie sur \(\mathbb{R}\) par \(f(x)=x^2+\dfrac{x+1}{x^2+1}\).</p>
+          <p>Détermine une équation de la tangente \(\mathcal{T}_2\) à la courbe de \(f\) au point d’abscisse \(2\). Détaille tes calculs.</p>
+          <details class="indice">
+            <summary>Indice 1</summary>
+            <p>Commence par chercher le coefficient directeur de la tangente. C’est le nombre dérivé \(f'(2)\).</p>
+            <details class="indice">
+              <summary>Indice 2</summary>
+              <p>Pour calculer \(f'(x)\), dérive d’abord \(x^2\), puis dérive le quotient \(\dfrac{x+1}{x^2+1}\). Additionne ensuite les deux dérivées.</p>
+              <details class="indice">
+                <summary>Indice 3</summary>
+                <p>Pour le quotient, pose \(u(x)=x+1\) et \(v(x)=x^2+1\). Calcule \(u'(x)\) et \(v'(x)\), puis utilise \(\left(\dfrac{u}{v}\right)'=\dfrac{u'v-uv'}{v^2}\).</p>
+                <details class="indice">
+                  <summary>Indice 4</summary>
+                  <p>Remplace \(x\) par \(2\) dans \(f'(x)\) pour obtenir la pente, puis dans \(f(x)\) pour obtenir l’ordonnée du point de tangence. Utilise ces deux valeurs dans \(y=f'(2)(x-2)+f(2)\).</p>
+                </details>
+              </details>
+            </details>
+          </details>
+          <p class="navigation-correction"><a href="#reponse-5">Voir la correction de l’exercice 5</a></p>
+        </article>
+
         <section class="corrections" aria-labelledby="titre-corrections">
           <h2 id="titre-corrections">Corrections</h2>
 
@@ -366,6 +391,20 @@
               </li>
             </ol>
             <p class="navigation-correction"><a href="#exercice-4">Revenir à l’exercice 4</a></p>
+          </article>
+
+          <article aria-labelledby="reponse-5">
+            <h3 id="reponse-5">Correction de l’exercice 5</h3>
+            <ol class="questions">
+              <li>Pour le quotient, on pose \(u(x)=x+1\) et \(v(x)=x^2+1\). On a \(u'(x)=1\) et \(v'(x)=2x\). Comme \(v(x)>0\) pour tout réel \(x\), on peut appliquer la formule du quotient sur \(\mathbb{R}\). En ajoutant la dérivée de \(x^2\), on obtient
+                \[f'(x)=2x+\frac{x^2+1-(x+1)\times2x}{(x^2+1)^2}.\]
+              </li>
+              <li>On calcule le coefficient directeur \(f'(2)=4+\dfrac{5-3\times4}{25}=4-\dfrac7{25}=\dfrac{93}{25}\). Le point de tangence a pour ordonnée \(f(2)=4+\dfrac35=\dfrac{23}5\).</li>
+              <li>On utilise l’équation \(y=f'(2)(x-2)+f(2)\), ce qui donne
+                \[\mathcal{T}_2 :\quad y=\frac{93}{25}(x-2)+\frac{23}{5}=\frac{93}{25}x-\frac{71}{25}.\]
+              </li>
+            </ol>
+            <p class="navigation-correction"><a href="#exercice-5">Revenir à l’exercice 5</a></p>
           </article>
         </section>
       </div>
