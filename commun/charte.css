@@ -1,0 +1,43 @@
+/* Couleur du bandeau du cours et des liens qui y conduisent. */
+:root {
+  --couleur-cours: #4b2556;
+  --accent-cours: var(--couleur-cours);
+}
+:root[data-theme="sombre"] {
+  --accent-cours: #e8b9f5;
+}
+
+@media screen {
+  :root[data-page="cours"] {
+    --fond: #eae0ee;
+    --page: #faf4fc;
+  }
+  :root[data-page="cours"][data-theme="sombre"] {
+    --fond: #151217;
+    --page: #201b23;
+  }
+  :root[data-page="exercices"] {
+    --fond: #dde8f3;
+    --page: #f2f7fc;
+  }
+  :root[data-page="exercices"][data-theme="sombre"] {
+    --fond: #10151b;
+    --page: #181f28;
+  }
+}
+
+/* Navigation entre un exercice d'autonomie et sa correction. */
+article:has(> .navigation-correction) {
+  scroll-margin-top: 1rem;
+}
+.navigation-correction {
+  margin: .55rem 0 0;
+  font: 700 .9rem/1.35 var(--police-chapitre, system-ui, sans-serif);
+}
+.navigation-correction a { text-underline-offset: .18em; }
+.retour-correction { display: block; }
+[id^="reponse-"]:target {
+  outline: 2px solid var(--bleu, currentColor);
+  outline-offset: .2rem;
+  scroll-margin-top: 1rem;
+}

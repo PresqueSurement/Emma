@@ -1,0 +1,94 @@
+/* Identité de niveau commune aux index, cours, fiches et révisions. */
+:root[data-niveau="seconde"] {
+  --niveau-bandeau: #143f36;
+  --niveau-accent: #286349;
+  --niveau-clair: #c6ecdc;
+  --niveau-fond: #eaf1ec;
+  --niveau-page: #f7fbf8;
+  --niveau-fond-sombre: #121b17;
+  --niveau-page-sombre: #1b2822;
+  --niveau-accent-sombre: #99d2a8;
+}
+:root[data-niveau="premiere"] {
+  --niveau-bandeau: #57351d;
+  --niveau-accent: #8d592b;
+  --niveau-clair: #f2d5a9;
+  --niveau-fond: #f1eae2;
+  --niveau-page: #fffaf3;
+  --niveau-fond-sombre: #211a15;
+  --niveau-page-sombre: #2d231a;
+  --niveau-accent-sombre: #e7bf83;
+}
+:root[data-niveau="terminale"] {
+  --niveau-bandeau: #203d60;
+  --niveau-accent: #375f88;
+  --niveau-clair: #d0e4fa;
+  --niveau-fond: #e9eff7;
+  --niveau-page: #f8fbff;
+  --niveau-fond-sombre: #141c28;
+  --niveau-page-sombre: #1d2b3c;
+  --niveau-accent-sombre: #a8c9f2;
+}
+:root[data-niveau="maths-expertes"] {
+  --niveau-bandeau: #50375d;
+  --niveau-accent: #795885;
+  --niveau-clair: #eed9f3;
+  --niveau-fond: #f0e9f4;
+  --niveau-page: #fcf8fe;
+  --niveau-fond-sombre: #1e1724;
+  --niveau-page-sombre: #2b2034;
+  --niveau-accent-sombre: #e0b5eb;
+}
+@media screen {
+  :root[data-niveau] {
+    --couleur-cours: var(--niveau-bandeau);
+    --accent-cours: var(--niveau-accent);
+    --fond: var(--niveau-fond);
+    --page: var(--niveau-page);
+    --sapin: var(--niveau-accent);
+  }
+  :root[data-niveau][data-theme="sombre"] {
+    --fond: var(--niveau-fond-sombre);
+    --page: var(--niveau-page-sombre);
+    --accent-cours: var(--niveau-accent-sombre);
+    --sapin: var(--niveau-accent-sombre);
+  }
+  :root[data-niveau][data-page="revision"][data-theme="clair"] {
+    color-scheme: light;
+    --texte: #1b2530;
+    --trait: #aab8c5;
+    --tint: #e6f2e9;
+    --erreur: #813420;
+    --errfond: #fae9e3;
+  }
+  :root[data-niveau][data-page="revision"][data-theme="sombre"] {
+    color-scheme: dark;
+    --texte: #edf3fa;
+    --trait: #718498;
+    --tint: #2d4438;
+    --erreur: #ffd3c6;
+    --errfond: #51332e;
+  }
+  :root[data-niveau] :is(.bandeau, body > header) {
+    background: var(--niveau-bandeau);
+  }
+  :root[data-niveau] .niveau,
+  :root[data-niveau][data-page="revision"] body > header a:not(.actions-entete a) {
+    color: var(--niveau-clair);
+  }
+  :root[data-niveau][data-page="revision"] body > header {
+    border-bottom-color: var(--niveau-accent);
+  }
+  :root[data-niveau] .bandeau .niveau strong,
+  :root[data-niveau] .bandeau .actions:not(.actions-entete) button[aria-pressed="true"] {
+    background: var(--niveau-clair);
+    color: var(--niveau-bandeau);
+  }
+  :root[data-niveau] .bandeau .actions:not(.actions-entete) :is(a, button) {
+    border-color: var(--niveau-clair);
+  }
+  :root[data-niveau] :not(.index-seconde) > .bandeau .actions:not(.actions-entete) a:first-child {
+    background: var(--niveau-clair);
+    color: var(--niveau-bandeau);
+  }
+}

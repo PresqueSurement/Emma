@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="fr" data-page="exercices" data-niveau="premiere">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dérivation — Calculer un nombre dérivé</title>
+  <link rel="stylesheet" href="commun/charte.css">
+  <link rel="stylesheet" href="commun/typographie.css">
+  <link rel="stylesheet" href="commun/sommaire.css">
+  <link rel="stylesheet" href="commun/niveaux.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --fond: #eaf0f5;
+      --page: #fff;
+      --texte: #182333;
+      --bleu: #194582;
+      --ligne: #afc2db;
+    }
+    :root[data-theme="sombre"] {
+      color-scheme: dark;
+      --fond: #131a25;
+      --page: #1a2330;
+      --texte: #edf2fa;
+      --bleu: #a7cdfc;
+      --ligne: #4c637e;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--fond); color: var(--texte); font: 1.1rem/1.6 var(--police-chapitre, sans-serif); }
+    main { min-height: 100vh; margin: auto; padding: clamp(1rem, 4vw, 2.5rem); background: var(--page); }
+    .bandeau { padding: clamp(1rem, 4vw, 2rem); border-radius: 1rem; background: #173861; color: white; }
+    .niveau { margin: 0; color: #d7e9ff; font-weight: 700; }
+    h1 { margin: .25rem 0 .8rem; font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.15; }
+    .sous-titre { margin: 0 0 .85rem; color: #d7e9ff; font-weight: 700; }
+    .coeur { color: #ff6b76; font-size: .85em; }
+    .actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+    .actions a, .actions button { padding: .5rem .75rem; border: 1px solid #9bb9de; border-radius: .5rem; font: inherit; }
+    .actions a { display: inline-flex; align-items: center; gap: .45em; color: #4b2556; background: #f2e0f7; }
+    .icone-lien-externe { width: 1em; height: 1em; flex: none; }
+    .actions button { color: white; background: #244e7f; cursor: pointer; }
+    .actions button[aria-pressed="true"] { color: #132f55; background: #dceaff; }
+    h2 { margin: 0; color: var(--bleu); border-bottom: 3px solid currentColor; }
+    .questions { display: grid; gap: .85rem; padding-inline-start: 1.65rem; }
+    .questions li::marker { color: var(--bleu); font-weight: 700; }
+    .indice { margin-top: .4rem; border: 1px solid var(--ligne); border-radius: .5rem; }
+    .indice summary { padding: .4rem .65rem; color: var(--bleu); cursor: pointer; font-weight: 700; }
+    .indice p { margin: 0 .65rem .55rem; }
+    .sommaire .sommaire-numero { border-radius: .33rem; }
+    .contenu-chapitre article + article { margin-top: 2rem; }
+    .corrections { margin-top: 2.5rem; }
+    .corrections h3, .navigation-correction a { color: var(--bleu); }
+    mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+    .graphique { width: min(100%, 33rem); margin: 1rem auto; }
+    .graphique svg { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--ligne); border-radius: .5rem; }
+    .triangle-pente { fill: none; stroke: #176345; stroke-width: 2; }
+    .triangle-pente .variation { marker-end: url(#fleche-variation); }
+    .etiquettes-pente { fill: #176345; font: 700 14px system-ui, sans-serif; paint-order: stroke; stroke: white; stroke-width: 4; stroke-linejoin: round; }
+  </style>
+  <script src="commun/theme.js"></script>
+  <script defer src="commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+  <main>
+    <header class="bandeau" id="haut">
+      <p class="niveau">Première spécialité mathématiques · Dérivation</p>
+      <h1>Calculer un nombre dérivé</h1>
+      <p class="sous-titre">Entraînement pour <span class="coeur" aria-hidden="true">♥</span> Emma <span class="coeur" aria-hidden="true">♥</span></p>
+      <div class="actions">
+        <a href="https://presquesurement.github.io/CoursLycee/premiere/Chapitre%203%20-%20Derivation/Chapitre%203%20-%20D%C3%A9rivation%20-%20cours.html#sec:nombrederive" target="_blank" rel="noopener">
+          Voir le cours
+          <svg class="icone-lien-externe" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="2.75" y="2.75" width="14.5" height="14.5" rx="3"/>
+            <path d="m7 13 6-6m-4 0h4v4"/>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <div class="disposition-chapitre">
+      <nav class="sommaire" aria-label="Sommaire">
+        <details open>
+          <summary>☰ <span>Sommaire</span></summary>
+          <ol>
+            <li><a href="#exercice-1"><span class="sommaire-numero">1</span> Exercice 1</a></li>
+            <li><a href="#exercice-2"><span class="sommaire-numero">2</span> Exercice 2</a></li>
+            <li><a href="#exercice-3"><span class="sommaire-numero">3</span> Exercice 3</a></li>
+            <li><a href="#exercice-4"><span class="sommaire-numero">4</span> Exercice 4</a></li>
+            <li><a href="#titre-corrections"><span class="sommaire-numero">5</span> Corrections</a></li>
+          </ol>
+        </details>
+      </nav>
+
+      <div class="contenu-chapitre">
+        <article aria-labelledby="exercice-1">
+          <h2 id="exercice-1">Exercice 1</h2>
+          <p>Soit \(f\) la fonction définie sur \(\mathbb{R}\) par \(f(x)=x^2-3x+1\).</p>
+          <ol class="questions">
+            <li>Pour un réel \(h\ne 0\), écris le taux d’accroissement de \(f\) entre \(2\) et \(2+h\), puis remplace \(f(2)\) et \(f(2+h)\) par leurs expressions.
+              <details class="indice">
+                <summary>Indice</summary>
+                <p>Le taux d’accroissement de \(f\) entre \(a\) et \(a+h\) est \(\dfrac{f(a+h)-f(a)}{h}\), pour \(h\ne 0\).</p>
+              </details>
+            </li>
+            <li>Simplifie l’expression du taux d’accroissement pour \(h\ne 0\), puis calcule sa limite lorsque \(h\) tend vers \(0\).
+              <details class="indice">
+                <summary>Indice</summary>
+                <p>Après simplification par \(h\), tu dois trouver \(1+h\).</p>
+              </details>
+            </li>
+            <li>Déduis-en le nombre dérivé de \(f\) en \(2\), noté \(f'(2)\).
+              <details class="indice">
+                <summary>Indice</summary>
+                <p>Le nombre dérivé \(f'(2)\) est la limite du taux d’accroissement lorsque \(h\) tend vers \(0\). Pour trouver cette limite, remplace \(h\) par \(0\) dans l’expression simplifiée.</p>
+              </details>
+            </li>
+          </ol>
+          <p class="navigation-correction"><a href="#reponse-1">Voir la correction de l’exercice 1</a></p>
+        </article>
+        <article aria-labelledby="exercice-2">
+          <h2 id="exercice-2">Exercice 2</h2>
+          <p>Soit \(f\) la fonction définie sur \([0,+\infty[\) par \(f(x)=2\sqrt{x}-x^2+7\).</p>
+          <ol class="questions">
+            <li>Pour \(x>0\), calcule \(f'(x)\).
+              <details class="indice">
+                <summary>Indice</summary>
+                <p>La dérivée de \(x\mapsto\sqrt{x}\) est \(x\mapsto\dfrac{1}{2\sqrt{x}}\) pour \(x>0\).</p>
+              </details>
+            </li>
+            <li>Déduis-en le nombre dérivé \(f'(4)\).
+              <details class="indice">
+                <summary>Indice</summary>
+                <p>Remplace \(x\) par \(4\) dans l’expression de \(f'(x)\) trouvée à la question 1.</p>
+              </details>
+            </li>
+            <li>Déduis-en l’équation de la tangente \(\mathcal{T}_4\) à la courbe de \(f\) au point d’abscisse \(4\).
+              <details class="indice">
+                <summary>Indice</summary>
+                <p>La tangente au point d’abscisse \(a\) a pour équation \(y=f'(a)(x-a)+f(a)\).</p>
+                <p>\(\mathcal{T}_4 : y=f'(4)(x-4)+f(4)\).</p>
+              </details>
+            </li>
+          </ol>
+          <p class="navigation-correction"><a href="#reponse-2">Voir la correction de l’exercice 2</a></p>
+        </article>
+        <article aria-labelledby="exercice-3">
+          <h2 id="exercice-3">Exercice 3</h2>
+          <p>La courbe bleue représente une fonction \(f\). Les droites orange sont ses tangentes aux points \(A\), \(B\) et \(C\).</p>
+          <figure class="graphique">
+            <svg viewBox="0 0 360 354" role="img" aria-labelledby="graphique-titre graphique-description">
+              <title id="graphique-titre">Courbe de f et tangentes en A, B et C</title>
+              <desc id="graphique-description">A est en (−2, −2), B en (0, −2) et C en (2, 2). Les points supplémentaires repérés sur leurs tangentes sont respectivement (−3, −1), (2, 0) et (1, −1).</desc>
+              <defs>
+                <marker id="fleche-variation" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M0 0L8 4L0 8Z" fill="#176345"/>
+                </marker>
+              </defs>
+              <g id="repere-lecture-derivation">
+              <path d="M20 50H340 M20 90H340 M20 130H340 M20 170H340 M20 210H340 M20 250H340 M20 290H340 M20 330H340
+                       M20 50V330 M60 50V330 M100 50V330 M140 50V330 M180 50V330 M220 50V330 M260 50V330 M300 50V330 M340 50V330"
+                    fill="none" stroke="#c3cfdb"/>
+              <path d="M20 210H344 l-7 -4 m7 4 l-7 4 M180 330V44 l-4 7 m4 -7 l4 7"
+                    fill="none" stroke="#354254" stroke-width="1.5"/>
+              <g fill="#354254" font-family="system-ui, sans-serif" font-size="12">
+                <text x="347" y="214">x</text>
+                <text x="188" y="46">y</text>
+                <g text-anchor="middle">
+                  <text x="20" y="227">−4</text><text x="60" y="227">−3</text>
+                  <text x="100" y="227">−2</text><text x="140" y="227">−1</text>
+                  <text x="171" y="226">0</text><text x="220" y="227">1</text>
+                  <text x="260" y="227">2</text><text x="300" y="227">3</text><text x="340" y="227">4</text>
+                </g>
+                <g text-anchor="end">
+                  <text x="173" y="54">4</text><text x="173" y="94">3</text>
+                  <text x="173" y="134">2</text><text x="173" y="174">1</text>
+                  <text x="173" y="254">−1</text><text x="173" y="284">−2</text><text x="173" y="334">−3</text>
+                </g>
+              </g>
+              </g>
+              <path d="M20 210L140 330 M140 330L340 130 M193.3333 330L286.6667 50"
+                    fill="none" stroke="#a34300" stroke-width="2.6" stroke-dasharray="7 4"/>
+              <path id="courbe-lecture-derivation" d="M44 194.8 Q162 478 280 65" fill="none" stroke="#194582" stroke-width="3"/>
+              <g fill="white" stroke="#a34300" stroke-width="2">
+                <circle cx="60" cy="250" r="3.5"/><circle cx="260" cy="210" r="3.5"/><circle cx="220" cy="250" r="3.5"/>
+              </g>
+              <g fill="#194582">
+                <circle cx="100" cy="290" r="4"/><circle cx="180" cy="290" r="4"/><circle cx="260" cy="130" r="4"/>
+                <g font-family="system-ui, sans-serif" font-size="15" font-weight="700" paint-order="stroke" stroke="white" stroke-width="3">
+                  <text x="88" y="307">A</text><text x="186" y="309">B</text><text x="264" y="148">C</text>
+                </g>
+              </g>
+            </svg>
+          </figure>
+          <p>Détermine graphiquement \(f'(-2)\), \(f'(0)\) et \(f'(2)\).</p>
+          <details class="indice">
+            <summary>Indice</summary>
+            <p>Le nombre dérivé \(f'(a)\) est le coefficient directeur de la tangente au point d’abscisse \(a\). Pour lire ce coefficient, repère deux points de la droite sur le quadrillage et divise la variation d’ordonnée par la variation d’abscisse.</p>
+            <p>Les deux variations peuvent être négatives. Calcule-les en prenant les deux points dans le même ordre. Pour vérifier ton résultat, regarde la droite de gauche à droite : si elle descend, son coefficient directeur doit être négatif.</p>
+          </details>
+          <p class="navigation-correction"><a href="#reponse-3">Voir la correction de l’exercice 3</a></p>
+        </article>
+        <article aria-labelledby="exercice-4">
+          <h2 id="exercice-4">Exercice 4</h2>
+          <p>Calcule la dérivée de chacune des fonctions suivantes sur l’ensemble indiqué.</p>
+          <ol class="questions">
+            <li>\(f(x)=4x^2-3x+7\) sur \(\mathbb{R}\).</li>
+            <li>\(g(x)=-2x^3+5x-4\) sur \(\mathbb{R}\).</li>
+            <li>\(h(x)=\dfrac12x^3-\dfrac34x^2+2x\) sur \(\mathbb{R}\).</li>
+            <li>\(p(x)=3x^4-x^3+2x^2-6\) sur \(\mathbb{R}\).</li>
+            <li>\(q(x)=-x^5+2x^4-3x^2+x-1\) sur \(\mathbb{R}\).</li>
+            <li>\(r(x)=\dfrac{1}{x^2+1}\) sur \(\mathbb{R}\).
+              <details class="indice">
+                <summary>Indice</summary>
+                <p>Si \(v\) est dérivable et ne s’annule pas, alors \(\left(\dfrac1v\right)'=-\dfrac{v'}{v^2}\).</p>
+              </details>
+            </li>
+            <li>\(s(x)=(x^2+3)\sqrt{x}\) sur \(]0,+\infty[\).
+              <details class="indice">
+                <summary>Indice</summary>
+                <p>C’est le produit de \(u(x)=x^2+3\) et de \(v(x)=\sqrt{x}\). La dérivée d’un produit est donnée par \((uv)'=u'v+uv'\).</p>
+              </details>
+            </li>
+            <li>
+              \(w(x)=\dfrac{5}{3x^2+1}\) sur \(\mathbb{R}\).
+              <details class="indice">
+                <summary>Indice</summary>
+                <p>Pour \(c\) constant et \(v(x)\ne 0\), on peut écrire \(\dfrac{c}{v(x)}=c\times\dfrac{1}{v(x)}\). Ici, écris \(w(x)=5\times\dfrac{1}{v(x)}\) avec \(v(x)=3x^2+1\).</p>
+              </details>
+            </li>
+            <li>\(t(x)=\dfrac{x^2+1}{x-2}\) sur \(\mathbb{R}\setminus\{2\}\).
+              <details class="indice">
+                <summary>Indice</summary>
+                <p>C’est le quotient de \(u(x)=x^2+1\) par \(v(x)=x-2\). Pour deux fonctions dérivables, là où \(v\ne 0\), on a \(\left(\dfrac{u}{v}\right)'=\dfrac{u'v-uv'}{v^2}\).</p>
+              </details>
+            </li>
+          </ol>
+          <p class="navigation-correction"><a href="#reponse-4">Voir la correction de l’exercice 4</a></p>
+        </article>
+
+        <section class="corrections" aria-labelledby="titre-corrections">
+          <h2 id="titre-corrections">Corrections</h2>
+
+          <article aria-labelledby="reponse-1">
+            <h3 id="reponse-1">Correction de l’exercice 1</h3>
+            <ol class="questions">
+              <li>Pour \(h\ne0\), le taux d’accroissement vaut \(\dfrac{f(2+h)-f(2)}h\). On calcule \(f(2)=4-6+1=-1\) et \(f(2+h)=(4+4h+h^2)-(6+3h)+1=-1+h+h^2\).</li>
+              <li>On obtient \(\dfrac{(-1+h+h^2)-(-1)}h=\dfrac{h(1+h)}h=1+h\), car \(h\ne0\). Lorsque \(h\) tend vers \(0\), \(1+h\) tend vers \(1\).</li>
+              <li>Le nombre dérivé en \(2\) est la limite de ce taux d’accroissement. Ainsi, \(f'(2)=1\).</li>
+            </ol>
+            <p class="navigation-correction"><a href="#exercice-1">Revenir à l’exercice 1</a></p>
+          </article>
+
+          <article aria-labelledby="reponse-2">
+            <h3 id="reponse-2">Correction de l’exercice 2</h3>
+            <ol class="questions">
+              <li>Pour \(x>0\), on dérive chaque terme : \(f'(x)=2\times\dfrac{1}{2\sqrt{x}}-2x=\dfrac1{\sqrt{x}}-2x\).</li>
+              <li>Comme \(\sqrt4=2\), on obtient \(f'(4)=\dfrac12-8=-\dfrac{15}{2}\).</li>
+              <li>On calcule \(f(4)=2\sqrt4-4^2+7=4-16+7=-5\). La tangente a donc pour équation
+                \[\mathcal{T}_4 :\quad y=-\frac{15}{2}(x-4)-5=-\frac{15}{2}x+25.\]
+              </li>
+            </ol>
+            <p class="navigation-correction"><a href="#exercice-2">Revenir à l’exercice 2</a></p>
+          </article>
+
+          <article aria-labelledby="reponse-3">
+            <h3 id="reponse-3">Correction de l’exercice 3</h3>
+            <p>Pour chaque tangente, on divise la variation d’ordonnée par la variation d’abscisse entre deux points repérés sur le quadrillage.</p>
+            <ul class="questions">
+              <li>
+                <p>En \(A\), de \((-3,-1)\) à \((-2,-2)\), on lit \(f'(-2)=\dfrac{-2-(-1)}{-2-(-3)}=-1\).</p>
+                <figure class="graphique">
+                  <svg viewBox="0 0 360 354" role="img" aria-labelledby="titre-pente-A description-pente-A">
+                    <title id="titre-pente-A">Tangente au point A et triangle de lecture</title>
+                    <desc id="description-pente-A">La flèche horizontale indique delta x égal à +1. La flèche verticale indique delta y égal à −1.</desc>
+                    <use href="#repere-lecture-derivation"/>
+                    <path d="M20 210L140 330" fill="none" stroke="#a34300" stroke-width="2.6" stroke-dasharray="7 4"/>
+                    <use href="#courbe-lecture-derivation"/>
+                    <g class="triangle-pente">
+                      <path d="M91 250V259H100"/>
+                      <path class="variation" d="M60 250H100"/>
+                      <path class="variation" d="M100 250V290"/>
+                    </g>
+                    <g fill="#194582">
+                      <circle cx="60" cy="250" r="3.5"/>
+                      <circle cx="100" cy="290" r="3.5"/>
+                      <text x="87" y="308" class="etiquettes-pente" style="fill:#194582">A</text>
+                    </g>
+                    <g class="etiquettes-pente">
+                      <text x="80" y="242" text-anchor="middle">Δx = +1</text>
+                      <text x="107" y="275">Δy = −1</text>
+                    </g>
+                  </svg>
+                </figure>
+              </li>
+              <li>
+                <p>En \(B\), de \((0,-2)\) à \((2,0)\), on lit \(f'(0)=\dfrac{0-(-2)}{2-0}=1\).</p>
+                <figure class="graphique">
+                  <svg viewBox="0 0 360 354" role="img" aria-labelledby="titre-pente-B description-pente-B">
+                    <title id="titre-pente-B">Tangente au point B et triangle de lecture</title>
+                    <desc id="description-pente-B">La flèche horizontale indique delta x égal à +2. La flèche verticale indique delta y égal à +2.</desc>
+                    <use href="#repere-lecture-derivation"/>
+                    <path d="M140 330L340 130" fill="none" stroke="#a34300" stroke-width="2.6" stroke-dasharray="7 4"/>
+                    <use href="#courbe-lecture-derivation"/>
+                    <g class="triangle-pente">
+                      <path d="M251 290V281H260"/>
+                      <path class="variation" d="M180 290H260"/>
+                      <path class="variation" d="M260 290V210"/>
+                    </g>
+                    <g fill="#194582">
+                      <circle cx="180" cy="290" r="3.5"/>
+                      <circle cx="260" cy="210" r="3.5"/>
+                      <text x="185" y="282" class="etiquettes-pente" style="fill:#194582">B</text>
+                    </g>
+                    <g class="etiquettes-pente">
+                      <text x="220" y="310" text-anchor="middle">Δx = +2</text>
+                      <text x="269" y="255">Δy = +2</text>
+                    </g>
+                  </svg>
+                </figure>
+              </li>
+              <li>
+                <p>En \(C\), de \((1,-1)\) à \((2,2)\), on lit \(f'(2)=\dfrac{2-(-1)}{2-1}=3\).</p>
+                <figure class="graphique">
+                  <svg viewBox="0 0 360 354" role="img" aria-labelledby="titre-pente-C description-pente-C">
+                    <title id="titre-pente-C">Tangente au point C et triangle de lecture</title>
+                    <desc id="description-pente-C">La flèche horizontale indique delta x égal à +1. La flèche verticale indique delta y égal à +3.</desc>
+                    <use href="#repere-lecture-derivation"/>
+                    <path d="M193.3333 330L286.6667 50" fill="none" stroke="#a34300" stroke-width="2.6" stroke-dasharray="7 4"/>
+                    <use href="#courbe-lecture-derivation"/>
+                    <g class="triangle-pente">
+                      <path d="M251 250V241H260"/>
+                      <path class="variation" d="M220 250H260"/>
+                      <path class="variation" d="M260 250V130"/>
+                    </g>
+                    <g fill="#194582">
+                      <circle cx="220" cy="250" r="3.5"/>
+                      <circle cx="260" cy="130" r="3.5"/>
+                      <text x="248" y="120" class="etiquettes-pente" style="fill:#194582">C</text>
+                    </g>
+                    <g class="etiquettes-pente">
+                      <text x="240" y="269" text-anchor="middle">Δx = +1</text>
+                      <text x="270" y="179">Δy = +3</text>
+                    </g>
+                  </svg>
+                </figure>
+              </li>
+            </ul>
+            <p class="navigation-correction"><a href="#exercice-3">Revenir à l’exercice 3</a></p>
+          </article>
+
+          <article aria-labelledby="reponse-4">
+            <h3 id="reponse-4">Correction de l’exercice 4</h3>
+            <p>Pour les polynômes, on dérive terme à terme avec \((x^n)'=nx^{n-1}\). La dérivée d’une constante est nulle.</p>
+            <ol class="questions">
+              <li>\(f'(x)=4\times2x-3=8x-3\).</li>
+              <li>\(g'(x)=-2\times3x^2+5=-6x^2+5\).</li>
+              <li>\(h'(x)=\dfrac12\times3x^2-\dfrac34\times2x+2=\dfrac32x^2-\dfrac32x+2\).</li>
+              <li>\(p'(x)=3\times4x^3-3x^2+2\times2x=12x^3-3x^2+4x\).</li>
+              <li>\(q'(x)=-5x^4+2\times4x^3-3\times2x+1=-5x^4+8x^3-6x+1\).</li>
+              <li>Pour \(v(x)=x^2+1\), on a \(v'(x)=2x\). La formule de l’inverse donne \(r'(x)=-\dfrac{2x}{(x^2+1)^2}\).</li>
+              <li>Pour \(x>0\), les dérivées des facteurs \(x^2+3\) et \(\sqrt{x}\) sont \(2x\) et \(\dfrac1{2\sqrt{x}}\). La formule du produit donne
+                \[s'(x)=2x\sqrt{x}+(x^2+3)\frac1{2\sqrt{x}}=\frac{5x^2+3}{2\sqrt{x}}.\]
+              </li>
+              <li>On écrit \(w(x)=5\times\dfrac1{v(x)}\) avec \(v(x)=3x^2+1\) et \(v'(x)=6x\). Ainsi, \(w'(x)=5\times\left(-\dfrac{6x}{(3x^2+1)^2}\right)=-\dfrac{30x}{(3x^2+1)^2}\).</li>
+              <li>Pour \(x\ne2\), le numérateur a pour dérivée \(2x\) et le dénominateur a pour dérivée \(1\). La formule du quotient donne
+                \[t'(x)=\frac{2x(x-2)-(x^2+1)\times1}{(x-2)^2}=\frac{x^2-4x-1}{(x-2)^2}.\]
+              </li>
+            </ol>
+            <p class="navigation-correction"><a href="#exercice-4">Revenir à l’exercice 4</a></p>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
